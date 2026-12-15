@@ -40,7 +40,17 @@ if __name__ == "__main__":
         unsupported_versions = [Version("1.0"), Version("1.1")]
     else:
         filtered_major_version = [5]
-        unsupported_versions = [Version("5.0.0"), Version("5.0.1"), Version("5.0.2"), Version("5.0.4"), Version("5.1.0"), Version("5.2.0")]
+        unsupported_versions = [
+            Version("5.0.0"),
+            Version("5.0.1"),
+            Version("5.0.2"),
+            Version("5.0.4"),
+            Version("5.1.0"),
+            Version("5.2.0"),
+            Version("5.3.0"),
+            Version("5.4.0"),
+            Version("5.5.0"),
+        ]
 
     filters = [
         MajorVersionFilter(filtered_major_version),
