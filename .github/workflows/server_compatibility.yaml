@@ -311,12 +311,6 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
 
-      - name: Checkout to master
-        uses: actions/checkout@v6
-        with:
-          repository: hazelcast/hazelcast-nodejs-client
-          path: master
-          ref: master
       - name: Checkout to tag
         uses: actions/checkout@v6
         with:
@@ -328,16 +322,6 @@ jobs:
           npm install
           npm run compile
         working-directory: tag
-      - name: Copy client code into master
-        run: |
-          rm -rf $GITHUB_WORKSPACE/master/lib
-          rm $GITHUB_WORKSPACE/master/package.json
-          cp -a $GITHUB_WORKSPACE/tag/lib $GITHUB_WORKSPACE/master/lib
-          cp -a $GITHUB_WORKSPACE/tag/package.json $GITHUB_WORKSPACE/master/package.json
-      - name: Install test dependencies
-        run: |
-          npm install
-        working-directory: master
 
       - name: Download Hazelcast tests JAR
         uses: actions/download-artifact@v8
@@ -385,7 +369,7 @@ jobs:
         env:
           HZ_VERSION: ${{ needs.upload_jars.outputs.hz_version }}
           HAZELCAST_ENTERPRISE_KEY: ${{ secrets[steps.get-enterprise-license.outputs.HAZELCAST_ENTERPRISE_KEY_SECRET] }}
-        working-directory: master
+        working-directory: tag
         run: |
           if [ "${{ matrix.server_kind }}" = "os" ]; then
             unset HAZELCAST_ENTERPRISE_KEY
