@@ -14,9 +14,9 @@ jobs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
       - id: get-maintenance-versions
-        uses: hazelcast/hazelcast/.github/actions/get-supported-maintenance-versions@master
+        uses: hazelcast/mono-actions/get-supported-maintenance-versions@main
       - id: calculate-minimum-supported-version
-        run: echo "VERSION=$(echo '${{ steps.get-maintenance-versions.outputs.versions }}' | jq '.[0]')" >> ${GITHUB_OUTPUT}
+        run: echo "VERSION=$(echo '${{ steps.get-maintenance-versions.outputs.versions }}' | jq --raw-output '.[0]')" >> ${GITHUB_OUTPUT}
       - name: Checkout to scripts
         uses: actions/checkout@v6
       - name: Set server matrix
